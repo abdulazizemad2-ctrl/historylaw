@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="اختبار نقاط تركيز الدكتور لمادة تطور القوانين - تعريف تاريخ القانون والمبحث الرابع التدوين.">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>اختبار نقاط التركيز</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: single column; tablet-ink palette with a deeper focus accent */
+:root{
+  --bg:#f6f4ef;
+  --surface:#fffdf9;
+  --surface-2:#efece4;
+  --fg:#23201b;
+  --muted:#6f6a60;
+  --line:#ddd7cb;
+  --accent:#8c3f2e;
+  --on-accent:#fffdf9;
+  --accent-soft:#f4e2dc;
+  --good:#2f6f4e;
+  --good-soft:#e2efe6;
+  --bad:#9c3b35;
+  --bad-soft:#f6e3e1;
+  --display:"Aref Ruqaa","Times New Roman",serif;
+  --body:"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --surface:#1d2024; --surface-2:#24282d;
+    --fg:#eceae5; --muted:#9b978e; --line:#32373d;
+    --accent:#e08b74; --on-accent:#15171a; --accent-soft:#3a2520;
+    --good:#7bc79a; --good-soft:#1e3328;
+    --bad:#e38b84; --bad-soft:#3a2321;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --surface:#1d2024; --surface-2:#24282d;
+  --fg:#eceae5; --muted:#9b978e; --line:#32373d;
+  --accent:#e08b74; --on-accent:#15171a; --accent-soft:#3a2520;
+  --good:#7bc79a; --good-soft:#1e3328;
+  --bad:#e38b84; --bad-soft:#3a2321;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.75;direction:rtl;text-align:right}
+.wrap{max-width:780px;margin:0 auto;padding-inline:18px;padding-block:28px 72px}
+h1,h2{margin:0;text-wrap:balance;line-height:1.35}
+.kicker{font-size:.76rem;letter-spacing:.14em;color:var(--accent);font-weight:600}
+.title{font-family:var(--display);font-size:clamp(1.9rem,6vw,2.7rem);margin-top:6px}
+.sub{color:var(--muted);margin-top:10px;font-size:.95rem}
+.scope{display:inline-block;margin-top:12px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:600}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+
+button{font-family:inherit;font-size:1rem;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);padding:11px 16px;transition:border-color .15s,background .15s}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.primary:hover{filter:brightness(1.08)}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+.ghost{background:transparent}
+a.btn{text-decoration:none;display:inline-block;font-size:.9rem;padding:9px 14px;border:1px solid var(--line);border-radius:10px;color:var(--fg);background:var(--surface-2)}
+a.btn:hover{border-color:var(--accent)}
+
+.secgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:right;width:100%;padding:13px 15px;background:var(--surface);min-width:0}
+.sec .nm{font-weight:600;min-width:0}
+.sec .ct{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sec[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:right;width:100%;padding:13px 15px;background:var(--surface-2);line-height:1.6}
+.opt .let{flex:none;width:26px;height:26px;border-radius:7px;border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:600;color:var(--muted);background:var(--surface)}
+.opt .tx{min-width:0}
+.opt.correct{background:var(--good-soft);border-color:var(--good)}
+.opt.correct .let{border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.wrong .let{border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.78rem;color:var(--muted);margin-bottom:12px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--surface-2)}
+.tag.star{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.qtext{font-size:1.1rem;font-weight:500;line-height:1.75}
+
+.bar{height:5px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+
+.fb{margin-top:16px;padding:14px 16px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);font-size:.92rem}
+.fb b{font-family:var(--display);font-size:1.05rem}
+.fb.ok b{color:var(--good)}
+.fb.no b{color:var(--bad)}
+
+.score{font-family:var(--display);font-size:clamp(2.6rem,11vw,4rem);line-height:1;font-variant-numeric:tabular-nums}
+.verdict{font-weight:600;margin-top:6px}
+.brk{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.brkrow{display:grid;grid-template-columns:1fr 54px;gap:10px;align-items:center;font-size:.9rem}
+.brkrow .n{min-width:0}
+.brkrow .v{font-variant-numeric:tabular-nums;text-align:left;color:var(--muted)}
+.brkbar{grid-column:1/-1;height:4px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.brkbar i{display:block;height:100%;background:var(--accent)}
+
+.rev{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.rev h4{margin:0 0 6px;font-size:.95rem;font-weight:600}
+.rev p{margin:0 0 4px;font-size:.88rem;color:var(--muted)}
+.rev .mine{color:var(--bad)}
+.rev .right{color:var(--good)}
+
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.85rem;padding:8px 13px;border-radius:999px}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+
+.foot{margin-top:26px;font-size:.8rem;color:var(--muted);text-align:center}
+.themebtn{position:absolute;inset-inline-start:18px;inset-block-start:calc(18px + env(safe-area-inset-top,0px));font-size:.8rem;padding:7px 12px}
+.head{position:relative;padding-top:4px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="head">
+    <button class="themebtn ghost" id="theme" type="button">◐</button>
+    <div class="kicker">ملخصات أبو عماد</div>
+    <h1 class="title">اختبار نقاط التركيز</h1>
+    <p class="sub">٦٢ سؤالاً على ما حدّده الدكتور للاختبار فقط.</p>
+    <span class="scope">تعريف تاريخ القانون + المبحث الرابع: التدوين</span>
+  </div>
+
+  <!-- HOME -->
+  <section id="home" class="stack" style="margin-top:26px">
+    <div class="card stack">
+      <h2 style="font-family:var(--display);font-size:1.3rem">اختر الموضوع</h2>
+      <div class="secgrid" id="secs"></div>
+      <div class="row" style="margin-top:4px">
+        <button type="button" class="ghost" id="all">تحديد الكل</button>
+        <button type="button" class="ghost" id="none">إلغاء التحديد</button>
+      </div>
+    </div>
+
+    <div class="card stack">
+      <h2 style="font-family:var(--display);font-size:1.3rem">الإعدادات</h2>
+      <div>
+        <p class="sub" style="margin:0 0 8px">عدد الأسئلة</p>
+        <div class="toggles" id="counts"></div>
+      </div>
+      <div>
+        <p class="sub" style="margin:0 0 8px">نمط التصحيح</p>
+        <div class="toggles">
+          <button type="button" class="chip" id="mInstant" aria-pressed="true">تصحيح فوري بعد كل سؤال</button>
+          <button type="button" class="chip" id="mEnd" aria-pressed="false">التصحيح في النهاية</button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="primary" id="start" style="padding:15px">ابدأ الاختبار</button>
+    <p class="sub" id="best" style="text-align:center;margin:0"></p>
+    <div class="row" style="justify-content:center"><a class="btn" href="review.html">ورقة المراجعة المركّزة ←</a></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" hidden>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="card">
+      <div class="meta" id="meta"></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb" hidden></div>
+      <div class="row" style="margin-top:18px;justify-content:space-between">
+        <button type="button" class="ghost" id="quit">إنهاء</button>
+        <button type="button" class="primary" id="next" hidden>التالي ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" hidden class="stack">
+    <div class="card" style="text-align:center">
+      <div class="kicker">النتيجة</div>
+      <div class="score" id="sc"></div>
+      <div class="verdict" id="vd"></div>
+      <p class="sub" id="pc" style="margin-top:4px"></p>
+    </div>
+    <div class="card stack">
+      <h2 style="font-family:var(--display);font-size:1.25rem">الأداء حسب الموضوع</h2>
+      <div class="brk" id="brk"></div>
+    </div>
+    <div class="card stack">
+      <h2 style="font-family:var(--display);font-size:1.25rem">مراجعة الأخطاء</h2>
+      <div id="rev"></div>
+    </div>
+    <div class="row">
+      <button type="button" class="primary" id="again">اختبار جديد</button>
+      <button type="button" class="ghost" id="retryWrong">إعادة الأسئلة الخاطئة</button>
+      <button type="button" class="ghost" id="home2">الرئيسية</button>
+    </div>
+  </section>
+
+  <p class="foot">نطاق التركيز فقط — لا يغني عن مراجعة بقية المباحث.</p>
+</div>
+
+<script>
+const SECTIONS = [
+  "تعريف تاريخ القانون",
+  "المقصود بالتدوين",
+  "التدوين والتشريع",
+  "طبيعة القواعد المدوّنة",
+  "خصائص المدونات القديمة",
+  "مدونة حمورابي",
+  "مدونة بوخوريس",
+  "مدونة مانو",
+  "دراكون وصولون",
+  "الألواح الاثنا عشر",
+  "خلاصة المبحث"
+];
+
+const Q = [
+/* 0 — تعريف تاريخ القانون */
+{s:0,q:"يُقصد بتاريخ القانون:",o:["دراسة القواعد المطبّقة حالياً وبيان أحكامها","دراسة القواعد والنظم القانونية التي عرفتها المجتمعات في الماضي، وتتبّع كيفية نشأتها وتطورها، وبيان العوامل التي أدّت إلى تغيّرها وانتقالها من صورة إلى أخرى","دراسة الأفكار التي يقوم عليها القانون كالعدالة والحرية","المقارنة بين النظم القانونية المعاصرة"],a:1,e:"الكلمات المفتاحية: نشأتها — تطورها — العوامل."},
+
+/* 1 — المقصود بالتدوين */
+{s:1,q:"المقصود بتدوين القانون:",o:["وضع قواعد عامة ملزمة من السلطة المختصة","جمع القواعد القانونية القائمة وتثبيتها في صورة مكتوبة","إلغاء الأعراف السائدة واستبدالها بنصوص","تفسير القواعد القائمة من الفقهاء"],a:1},
+{s:1,q:"القواعد التي يشملها التدوين قد تكون:",o:["قواعد لم يُعمل بها من قبل","أعرافاً أو تقاليد دينية أو أحكاماً استقر العمل بها قبل كتابتها","قرارات قضائية فقط","قواعد أجنبية مستوردة"],a:1},
+{s:1,q:"العبارة الصحيحة في شأن التدوين:",o:["لا يقع التدوين إلا بإنشاء قواعد جديدة","قد يقع التدوين دون إنشاء قواعد جديدة","التدوين يلغي القواعد القائمة دائماً","التدوين لا يكون إلا بواسطة الفقهاء"],a:1},
+
+/* 2 — التدوين والتشريع */
+{s:2,st:1,q:"يتميز التشريع عن التدوين بـ:",o:["التشريع دائماً مكتوب","التشريع دائماً غير مكتوب","يمكن أن يكون صادراً من سلطة غير مختصة","لابد أن يكون صادراً من سلطة مختصة"],a:3},
+{s:2,q:"الفرق الجوهري بين التدوين والتشريع:",o:["التدوين يتعلق بكتابة القاعدة وجمعها وحفظها، والتشريع بإنشائها أو تعديلها أو إلغائها بواسطة السلطة المختصة","التدوين ينشئ القاعدة والتشريع يحفظها","كلاهما يقتصر على جمع القواعد القائمة","التدوين يصدر عن سلطة مختصة والتشريع عن الفقهاء"],a:0,e:"العبارة الحاسمة التي ركّز عليها الدكتور."},
+{s:2,q:"متى يكون العمل تدويناً وتشريعاً في الوقت نفسه؟",o:["إذا اقتصر على جمع القواعد القائمة وكتابتها","إذا صدر عن الفقهاء دون السلطة","إذا جمعت السلطة القواعد القائمة وكتبتها ثم أضافت أحكاماً جديدة أو عدّلت بعضها","إذا كُتب القانون بأسلوب شعري"],a:2},
+{s:2,q:"المدونة التي ثبّتت كثيراً من القواعد والأعراف المعروفة من قبل:",o:["مدونة حمورابي","قانون الألواح الاثني عشر","مدونة مانو","قوانين صولون"],a:1},
+{s:2,st:1,q:"تعد من صور التدوين الرسمي للقانون:",o:["التدوين بواسطة السلطة الحاكمة بصفتهم السلطة الحاكمة","التدوين في شروحات الفقهاء","التدوين في تفاسير الفقهاء","المدونات التي تصدر من السلطة الحاكمة بغير صفتها"],a:0},
+{s:2,q:"المدونة التي تمثل التدوين غير الرسمي:",o:["مدونة حمورابي","قانون الألواح الاثني عشر","مدونة مانو","قوانين صولون"],a:2},
+{s:2,st:1,q:"يقصد بنشر القانون في العصر الحديث بـ:",o:["تدوينه لدى شروح الفقهاء القانونيين","تعارف الناس عليه","كتابة التشريع في الجريدة الرسمية","استخدامه كسوابق قضائية"],a:2},
+
+/* 3 — طبيعة القواعد المدوّنة */
+{s:3,q:"المدونة التي يغلب عليها الطابع الديني:",o:["مدونة حمورابي","قانون الألواح الاثني عشر","مدونة بوخوريس","مدونة مانو"],a:3},
+{s:3,q:"المدونة التي قامت أساساً على تثبيت الأعراف والتقاليد:",o:["مدونة مانو","قانون الألواح الاثني عشر","مدونة حمورابي","قوانين صولون"],a:1},
+{s:3,q:"المدونة التي جمعت بين أكثر من نوع من القواعد (أعراف وممارسات قديمة + أحكام أقرّتها السلطة):",o:["مدونة مانو","قانون الألواح الاثني عشر","مدونة حمورابي","قوانين دراكون"],a:2},
+
+/* 4 — خصائص المدونات القديمة */
+{s:4,st:1,q:"من السمات العامة والمشتركة في المدونات القديمة أنها:",o:["لم تكن تحظى باحترام الناس","عبارة عن تدوين للتقاليد الدينية والعرفية السائدة دون أن تشتمل على أحكام جديدة","لم تتطرق لإجراءات التقاضي","لم تكن تنتهج المنهج العلمي في التدوين القانوني"],a:3},
+{s:4,st:1,q:"السمات التي تميّزت بها المدونات القانونية القديمة:",o:["تميزت بالعمومية والتجريد واتباع المنهج المنطقي في التشريع","خلت من العمومية والتجريد، وافتقرت إلى المنهج العملي والضبط القانوني السليم","كانت قائمة على القواعد الوضعية الدقيقة والمبادئ الحديثة","ركّزت على القوانين الدولية أكثر من المحلية"],a:1},
+{s:4,st:1,q:"أغلب صور المدونات القديمة كانت:",o:["جامعة غير شاملة","شاملة وجامعة","شاملة غير جامعة","غير شاملة وغير جامعة"],a:2},
+{s:4,st:1,q:"تعتبر المدونة شاملة وجامعة إذا:",o:["دوّنت الأعراف السائدة فقط","دوّنت الأعراف المتنازع عليها فقط","دوّنت الأمور المستقرة فقط","دوّنت كل سلوك الإنسان"],a:3},
+{s:4,st:1,q:"دُوّنت بعض المدونات مواد القانون بأسلوب يتضمن أدوات مثل «إذا» و«إن» وينتهي بحكم المسألة والجزاء المترتب عليها، وهذا يُعرف بالأسلوب … ومن أمثلته …:",o:["الأسلوب الشعري ومن أمثلته مدونة مانو","الأسلوب الشعري ومن أمثلته مدونة حمورابي","الأسلوب الشرطي ومن أمثلته قانون مانو","الأسلوب الشرطي ومن أمثلته مدونة حمورابي"],a:3},
+{s:4,q:"المدونة التي غلب عليها الأسلوب الشعري لتسهيل الحفظ والنقل:",o:["مدونة حمورابي","مدونة مانو","مدونة بوخوريس","قوانين دراكون"],a:1},
+
+/* 5 — مدونة حمورابي */
+{s:5,q:"ظهرت مدونة حمورابي في:",o:["بابل — بلاد الرافدين","مصر","أثينا","روما"],a:0},
+{s:5,st:1,q:"مدونة حمورابي غرضها الأساسي:",o:["سياسي","قانوني","ديني","اقتصادي"],a:0},
+{s:5,q:"عدد الأحكام التي تضمّنها متن مدونة حمورابي:",o:["١٢ حكماً","٢٨٢ حكماً","١٨٢ حكماً","٣٠٠ حكم"],a:1},
+{s:5,q:"دُوّنت مدونة حمورابي بـ:",o:["الكتابة الهيروغليفية على ورق البردي","الكتابة المسمارية واللغة الأكدية على مسلة من البازلت الأسود","الحروف الهجائية على ألواح خشبية","الكتابة المسمارية على ألواح طينية صغيرة"],a:1},
+{s:5,q:"يظهر في أعلى مسلة حمورابي نقش يمثل:",o:["حمورابي يقود جيشه","حمورابي واقفاً أمام إله الشمس والعدالة","مجلس الأشراف","توزيع الغنائم"],a:1,e:"يعكس الصبغة الدينية التي ارتبط بها الحكم والقانون."},
+{s:5,q:"الصحيح بشأن مدونة حمورابي:",o:["هي أول مدونة عرفتها بلاد الرافدين","ليست أول مدونة، إذ سبقتها مدونات أقدم، لكنها اشتهرت لحجم النص وتنوع أحكامه","اقتصرت على مسائل الأسرة","لم تتضمن أحكاماً للعقوبات"],a:1},
+{s:5,q:"طابع المقدمة في مدونة حمورابي:",o:["طابع اقتصادي بحت","طابع ديني وسياسي","طابع قضائي إجرائي","طابع شعري"],a:1},
+{s:5,q:"تربط مقدمة مدونة حمورابي مهمته بـ:",o:["توسيع حدود الدولة","إقامة العدل وحماية الضعيف من القوي","جمع الضرائب","بناء المعابد"],a:1},
+{s:5,q:"مضمون خاتمة مدونة حمورابي:",o:["سرد لانتصاراته العسكرية","يؤكد ما قام به من إقامة العدل والنظام، ويدعو من يأتي بعده إلى المحافظة على الأحكام وعدم تغييرها","دعوة لتعديل الأحكام كلما تغيّر المجتمع","قائمة بأسماء القضاة"],a:1},
+{s:5,q:"صياغة أحكام مدونة حمورابي:",o:["قواعد عامة مجردة على النحو الحديث","أسلوب الحالات العملية: افتراض واقعة ثم تقرير الحكم أو الجزاء","أسلوب شعري","أوامر مباشرة دون جزاء"],a:1},
+{s:5,q:"نظّمت مدونة حمورابي المسؤولية المهنية لأصحاب مهن، منهم:",o:["القاضي والكاهن","البنّاء والطبيب","التاجر والصيرفي","الجندي والكاتب"],a:1},
+{s:5,q:"عكست مدونة حمورابي التركيب الطبقي للمجتمع البابلي، ومعنى ذلك:",o:["أن الحقوق والجزاءات كانت واحدة للجميع","أن المركز الاجتماعي للجاني أو المجني عليه كان يؤثر في نوع الجزاء أو مقدار التعويض","أن الأشراف وحدهم كانوا يُعاقَبون","أن المدونة ألغت الطبقية"],a:1},
+{s:5,q:"نقل مسلة حمورابي إلى مدينة سوسة بوصفها من غنائم الحرب:",o:["الملك الحثي","الملك العيلامي شوتروك ناخونتي","نبوخذنصر الثاني","قورش الثاني"],a:1},
+{s:5,q:"انتهى العصر البابلي القديم بـ:",o:["الهجوم الحثي على بابل نحو سنة ١٥٩٥ ق.م","دخول الفرس سنة ٥٣٩ ق.م","وفاة حمورابي مباشرة","الغزو الكوشي"],a:0,e:"ثم خضعت المنطقة للحكم الكاشي مدة طويلة."},
+{s:5,q:"بلغت بابل أوجاً جديداً وامتد نفوذها من الخليج العربي إلى سواحل البحر المتوسط في عهد:",o:["حمورابي","نبوخذنصر الثاني","شوتروك ناخونتي","قورش الثاني"],a:1,e:"فخ: هذا في الدولة البابلية الحديثة لا عهد حمورابي."},
+{s:5,q:"انتهى استقلال بابل السياسي سنة ٥٣٩ ق.م بدخول:",o:["الحثيين","الكاشيين","الفرس بقيادة قورش الثاني","العيلاميين"],a:2},
+
+/* 6 — مدونة بوخوريس */
+{s:6,q:"ظهرت مدونة بوخوريس في:",o:["بلاد الرافدين","مصر","الهند","روما"],a:1},
+{s:6,st:1,q:"سُميت مدونة بوخوريس بهذا الاسم نسبة إلى:",o:["اسم المدينة التي أصدرت فيه","اسم الوعاء الذي كُتبت فيه","اسم الشخص الذي أصدرها","اسم العشيرة التي تنتمي إليها"],a:2,e:"الملك المصري باكنرنف، عرفه اليونان باسم بوخوريس."},
+{s:6,q:"الإصلاحات المنسوبة إلى بوخوريس تتعلق بصفة خاصة بـ:",o:["الجرائم والعقوبات","العقود والديون والمعاملات المالية","الزواج والميراث","نظام الحكم والقضاء"],a:1},
+{s:6,q:"من القواعد المنسوبة إلى بوخوريس:",o:["الاتجاه نحو التنفيذ على أموال المدين بدلاً من المساس بشخصه","استرقاق المدين عند عجزه","إلغاء الكتابة في إثبات الديون","قصر الإرث على الذكور"],a:0},
+{s:6,q:"انتهى حكم بوخوريس مع:",o:["اتساع النفوذ الكوشي","دخول الفرس","الغزو الروماني","الهجوم الحثي"],a:0},
+{s:6,q:"الصحيح بشأن مدونة بوخوريس:",o:["وصلتنا كاملة محفوظة بنصوصها","لا توجد مدونة كاملة محفوظة له، ومعرفتنا بها تستند إلى روايات تاريخية لاحقة","دُوّنت على مسلة من البازلت","كانت تدويناً غير رسمي"],a:1},
+
+/* 7 — مدونة مانو */
+{s:7,q:"ترتبط مدونة مانو بـ:",o:["مصر القديمة","الهند القديمة","أثينا","بابل"],a:1},
+{s:7,q:"ما يميز مدونة مانو عن غيرها:",o:["اقتصارها على الجرائم والعقوبات","جمعها بين القانون والدين والأخلاق والعادات الاجتماعية","صياغتها بقواعد عامة مجردة","صدورها عن السلطة الحاكمة"],a:1},
+{s:7,q:"عكست مدونة مانو بوضوح:",o:["المساواة الكاملة بين الأفراد","نظام الطبقات، فلم تكن الحقوق والواجبات واحدة بالنسبة لجميع الأفراد","استقلال القضاء عن الدين","إلغاء العادات الاجتماعية"],a:1},
+
+/* 8 — دراكون وصولون */
+{s:8,q:"ظهرت قوانين دراكون وصولون في:",o:["روما","أثينا","بابل","الهند"],a:1},
+{s:8,q:"المدونة التي اشتهرت بشدة عقوباتها حتى ارتبط اسم صاحبها بالقوانين المفرطة في الشدة:",o:["قوانين صولون","قوانين دراكون","مدونة مانو","مدونة بوخوريس"],a:1,e:"دراكون = الشدة، صولون = الإصلاح والاعتدال."},
+{s:8,q:"الفكرتان اللتان يكفي تذكّرهما عن قوانين دراكون:",o:["أنها جاءت في سياق المطالبة بنشر القانون، وأنها اشتهرت بشدة العقوبات","أنها شعرية وأنها طبقية","أنها ألغت الأعراف وأنها شاملة","أنها خاصة بالديون وأنها معتدلة"],a:0},
+{s:8,q:"قوانين صولون جاءت لمعالجة:",o:["مشكلة الديون والتفاوت بين الطبقات","مشكلة الزواج والنسب","مشكلة الملكية الجماعية","مشكلة تدوين الأعراف الدينية"],a:0},
+{s:8,q:"العلاقة الزمنية بين قوانين دراكون وصولون:",o:["صولون سابقة على دراكون","دراكون سابقة، وجاءت إصلاحات صولون بعدها","ظهرتا في وقت واحد","لا علاقة زمنية بينهما"],a:1},
+{s:8,q:"تكشف قوانين صولون عن تطور في وظيفة القانون، إذ:",o:["أصبح دوره مقصوراً على فرض الجزاء","لم يعد دوره مقصوراً على فرض الجزاء، وإنما استُخدم أيضاً أداةً للإصلاح الاجتماعي والاقتصادي","أصبح أداة لتثبيت سلطة الأشراف","اقتصر على تنظيم الأسرة"],a:1},
+
+/* 9 — الألواح الاثنا عشر */
+{s:9,q:"ظهر قانون الألواح الاثني عشر في:",o:["أثينا","روما","بابل","مصر"],a:1},
+{s:9,st:1,q:"تحظى المدونات القديمة باحترام المجتمعات لأسباب كثيرة، ومنها مدونة … التي وُضعت تحقيقاً لمطالب العامة بعد صراع طويل في روما بين طبقة النبلاء والأشراف وطبقة العامة:",o:["مدونة بوخوريس","مدونة صولون","مدونة حمورابي","مدونة قانون الألواح الاثني عشر"],a:3},
+{s:9,q:"الهدف الرئيس من تدوين قانون الألواح الاثني عشر:",o:["توحيد الأديان","نشر القواعد والحد من تحكم الأشراف في تفسيرها","تنظيم التجارة الخارجية","تخفيف عقوبات الديون"],a:1},
+{s:9,q:"سبب تسمية قانون الألواح الاثني عشر بهذا الاسم:",o:["اسم الشخص الذي أصدره","الوسيلة التي كُتبت عليها القواعد","اسم المدينة التي صدر فيها","عدد أبوابه"],a:1},
+{s:9,q:"كُتبت أحكام قانون الألواح في البداية على:",o:["اثني عشر لوحاً ثم حُذف منها لوحان","عشرة ألواح ثم أضيف إليها لوحان","لوح واحد كبير","مسلة من البازلت"],a:1},
+{s:9,q:"الصحيح بشأن شمول قانون الألواح الاثني عشر:",o:["كان شاملاً لجميع قواعد القانون الروماني وحقق مساواة كاملة","لم يكن شاملاً لجميع القواعد، إذ استمرت الأعراف بجانبه، ولم يحقق مساواة كاملة بين الطبقات","ألغى جميع الأعراف السابقة","اقتصر على الإجراءات القضائية"],a:1},
+
+/* 10 — خلاصة المبحث */
+{s:10,q:"الخلاصة الصحيحة بشأن التدوين:",o:["التدوين هو بداية وجود القانون","التدوين ليس بداية وجود القانون، لأن كثيراً مما دُوّن كان معروفاً ومطبّقاً من قبل","التدوين ينشئ القاعدة دائماً","التدوين يقتصر على السلطة الحاكمة"],a:1},
+{s:10,q:"خلاصة المبحث الرابع بشأن علاقة القاعدة القانونية بالكتابة:",o:["نشأة القاعدة القانونية ارتبطت بظهور الكتابة","التدوين تحوّل مهم في حفظ القانون وإعلانه وتطبيقه، دون أن تكون نشأة القاعدة مرتبطة بظهور الكتابة","القاعدة لم توجد إلا بعد التدوين","التدوين ألغى القواعد الشفوية"],a:1},
+{s:10,q:"أهم أثر اجتماعي ترتب على تدوين القانون:",o:["زيادة سلطة رجال الدين","نشر القانون والحدّ من سريته واحتكار فئة معينة لمعرفته","إلغاء الأعراف تماماً","توحيد الأديان"],a:1},
+{s:10,q:"الوظائف التي اكتسبها التدوين مع تطور الدولة واتساع سلطتها:",o:["توحيد القواعد المطبّقة، وقد يقترن بإضافة أحكام جديدة أو تعديل قائمة، واستُخدم وسيلة للإصلاح الاجتماعي والاقتصادي","الاقتصار على حفظ القواعد الدينية","إلغاء دور السلطة في التشريع","حصر معرفة القانون في الأشراف"],a:0},
+{s:10,q:"السبب الاجتماعي والسياسي الأبرز للتدوين كما يظهر في روما:",o:["ظهور الكتابة","الصراع بين طبقة العامة وطبقة الأشراف","اتساع التجارة","قوة رجال الدين"],a:1}
+];
+
+const AR = ["أ","ب","ج","د"];
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } },
+  set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
+};
+
+let picked = new Set(SECTIONS.map((_,i)=>i));
+let count = 25, instant = true;
+let deck = [], idx = 0, answers = [], locked = false;
+
+function renderSecs(){
+  $("secs").innerHTML = "";
+  SECTIONS.forEach((nm,i)=>{
+    const n = Q.filter(q=>q.s===i).length;
+    const b = document.createElement("button");
+    b.type="button"; b.className="sec"; b.setAttribute("aria-pressed", picked.has(i));
+    b.innerHTML = `<span class="nm">${nm}</span><span class="ct">${n}</span>`;
+    b.onclick = ()=>{ picked.has(i)?picked.delete(i):picked.add(i); renderSecs(); renderCounts(); };
+    $("secs").appendChild(b);
+  });
+}
+function pool(){ return Q.filter(q=>picked.has(q.s)); }
+function renderCounts(){
+  const max = pool().length;
+  const opts = [10,15,20,25,30,"الكل"];
+  $("counts").innerHTML = "";
+  opts.forEach(v=>{
+    const val = v==="الكل" ? max : v;
+    if(v!=="الكل" && v>max) return;
+    const b=document.createElement("button");
+    b.type="button"; b.className="chip";
+    b.textContent = v==="الكل" ? `الكل (${max})` : v;
+    b.setAttribute("aria-pressed", count===val);
+    b.onclick=()=>{ count=val; renderCounts(); };
+    $("counts").appendChild(b);
+  });
+  if(count>max) count=max;
+  $("start").disabled = max===0;
+  $("start").textContent = max===0 ? "اختر موضوعاً واحداً على الأقل" : "ابدأ الاختبار";
+}
+$("all").onclick = ()=>{ picked=new Set(SECTIONS.map((_,i)=>i)); renderSecs(); renderCounts(); };
+$("none").onclick = ()=>{ picked=new Set(); renderSecs(); renderCounts(); };
+$("mInstant").onclick = ()=>{ instant=true; $("mInstant").setAttribute("aria-pressed",true); $("mEnd").setAttribute("aria-pressed",false); };
+$("mEnd").onclick = ()=>{ instant=false; $("mEnd").setAttribute("aria-pressed",true); $("mInstant").setAttribute("aria-pressed",false); };
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+function show(id){ ["home","quiz","result"].forEach(s=>$(s).hidden = s!==id); window.scrollTo(0,0); }
+
+function build(list){
+  deck = list.map(q=>{
+    const order = shuffle([0,1,2,3]);
+    return { ref:q, order, correct: order.indexOf(q.a) };
+  });
+  idx=0; answers=new Array(deck.length).fill(null); locked=false;
+  show("quiz"); paint();
+}
+$("start").onclick = ()=>{ const p = shuffle(pool()).slice(0, count); if(p.length) build(p); };
+
+function paint(){
+  const d = deck[idx], q = d.ref;
+  $("prog").style.width = ((idx)/deck.length*100)+"%";
+  $("meta").innerHTML = `<span class="tag">${idx+1} / ${deck.length}</span><span class="tag">${SECTIONS[q.s]}</span>` + (q.st?`<span class="tag star">★ ورد في التجميعات</span>`:"");
+  $("qtext").textContent = q.q;
+  $("fb").hidden = true; $("fb").className="fb";
+  $("next").hidden = true;
+  $("opts").innerHTML = "";
+  d.order.forEach((orig,pos)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="opt";
+    b.innerHTML = `<span class="let">${AR[pos]}</span><span class="tx">${q.o[orig]}</span>`;
+    b.onclick = ()=>choose(pos);
+    $("opts").appendChild(b);
+  });
+  locked=false;
+}
+
+function choose(pos){
+  if(locked) return;
+  locked = true;
+  const d = deck[idx], q = d.ref;
+  answers[idx] = pos;
+  const nodes = [...$("opts").children];
+  nodes.forEach(n=>n.disabled=true);
+  if(instant){
+    nodes[d.correct].classList.add("correct");
+    if(pos!==d.correct) nodes[pos].classList.add("wrong");
+    const ok = pos===d.correct;
+    const fb = $("fb");
+    fb.hidden=false;
+    fb.className = "fb " + (ok?"ok":"no");
+    fb.innerHTML = `<b>${ok?"إجابة صحيحة":"إجابة خاطئة"}</b>` +
+      (ok?"":` — الصواب: <strong>${AR[d.correct]}) ${q.o[q.a]}</strong>`) +
+      (q.e?`<div style="margin-top:6px;color:var(--muted)">${q.e}</div>`:"");
+  }
+  $("next").hidden = false;
+  $("next").textContent = idx===deck.length-1 ? "عرض النتيجة" : "التالي ←";
+  $("next").focus();
+}
+$("next").onclick = ()=>{ if(idx===deck.length-1){ finish(); } else { idx++; paint(); } };
+$("quit").onclick = ()=> finish();
+
+function finish(){
+  const done = answers.map((a,i)=> a===null ? null : a===deck[i].correct);
+  const right = done.filter(x=>x===true).length;
+  const total = deck.length;
+  const pct = Math.round(right/total*100);
+
+  $("sc").textContent = `${right} / ${total}`;
+  $("pc").textContent = `النسبة ${pct}%`;
+  let v = "";
+  if(pct>=90) v="جاهز لنطاق التركيز";
+  else if(pct>=75) v="قريب جداً — راجع الفخاخ";
+  else if(pct>=55) v="راجع المواضيع الضعيفة أدناه";
+  else v="أعد قراءة ورقة المراجعة ثم أعد الاختبار";
+  $("vd").textContent = v;
+
+  const brk = $("brk"); brk.innerHTML="";
+  SECTIONS.forEach((nm,i)=>{
+    const ids = deck.map((d,k)=>({d,k})).filter(x=>x.d.ref.s===i);
+    if(!ids.length) return;
+    const r = ids.filter(x=>done[x.k]===true).length;
+    const p = Math.round(r/ids.length*100);
+    const row=document.createElement("div");
+    row.className="brkrow";
+    row.innerHTML = `<span class="n">${nm}</span><span class="v">${r}/${ids.length}</span><span class="brkbar"><i style="width:${p}%"></i></span>`;
+    brk.appendChild(row);
+  });
+
+  const wrong = deck.map((d,k)=>({d,k})).filter(x=>done[x.k]!==true);
+  const rev = $("rev"); rev.innerHTML="";
+  if(!wrong.length){
+    rev.innerHTML = `<p class="sub" style="margin:0">لا أخطاء. درجة كاملة.</p>`;
+    $("retryWrong").hidden = true;
+  } else {
+    $("retryWrong").hidden = false;
+    wrong.forEach(({d,k})=>{
+      const q=d.ref, mine = answers[k];
+      const el=document.createElement("div");
+      el.className="rev";
+      el.innerHTML = `<h4>${q.q}</h4>` +
+        (mine===null?`<p class="mine">لم تُجب</p>`:`<p class="mine">إجابتك: ${q.o[d.order[mine]]}</p>`) +
+        `<p class="right">الصواب: ${q.o[q.a]}</p>` +
+        (q.e?`<p>${q.e}</p>`:"") +
+        `<p style="opacity:.8">${SECTIONS[q.s]}</p>`;
+      rev.appendChild(el);
+    });
+  }
+
+  const prev = parseInt(store.get("focus_best")||"0",10);
+  if(pct>prev) store.set("focus_best", String(pct));
+  $("retryWrong").onclick = ()=> build(wrong.map(x=>x.d.ref));
+  show("result");
+}
+
+$("again").onclick = ()=>{ build(shuffle(pool()).slice(0,count)); };
+$("home2").onclick = ()=>{ show("home"); showBest(); };
+function showBest(){ const b = store.get("focus_best"); $("best").textContent = b ? `أفضل نتيجة سابقة: ${b}%` : ""; }
+
+$("theme").onclick = ()=>{
+  const cur = document.documentElement.getAttribute("data-theme");
+  const dark = cur ? cur==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.setAttribute("data-theme", dark?"light":"dark");
+};
+
+renderSecs(); renderCounts(); showBest();
+</script>
+
+</body>
+</html>
